@@ -34,7 +34,7 @@
 
 ## Data Architecture <a name="data-architecture"></a>
 
-<img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Architecture_Project_03.png" alt="image" width="550" height="auto">
+<img src="Pictures/Architecture_Project_03.png" alt="image" width="550" height="auto">
 
 ## Azure Data Factory (Ingestion) <a name="azure-data-factory"></a>
 ### Objective <a name="objective-adf"></a>
@@ -43,30 +43,33 @@
 
 #### **1- PL_Extract_Data:** <a name="pl_extract_data"></a>
 
+> **Pipeline code:** the Data Factory resources (linked services, datasets, pipelines) are in [`ADF/`](ADF), in the layout Data Factory uses with Git integration. They were rebuilt from the screenshots below; see [ADF/README.md](ADF/README.md) for the placeholders to fill in.
+
+
 <p align="justify">Extracting all Netflix files on GitHub except for the titles file already stored in the 00-raw Container, the extraction is done using a <b>dynamic copy parameter to extract the URL path and destination of the file</b> inside a forEach activity that reads the corresponding URL and loads the data via a parameter. Before that, a validation of the existence of the title file in the 00-raw container is carried out.</p>
 
-<img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Azure_Data_Factory/PL_Extract_Data_architecture.png" alt="image" width="500" height="auto">
+<img src="Pictures/Azure_Data_Factory/PL_Extract_Data_architecture.png" alt="image" width="500" height="auto">
 
 ##### **Steps:**
   - **Creation a Dynamic Copy Activity:**
     
      **1- Creation of source connection:**
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Azure_Data_Factory/PL_Extract_Data_copy_source.png" alt="image" width="550" height="auto"> 
+     <img src="Pictures/Azure_Data_Factory/PL_Extract_Data_copy_source.png" alt="image" width="550" height="auto"> 
     
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Azure_Data_Factory/PL_Extract_Data_copy_source_inside_0.png" alt="image" width="550" height="auto">    
+     <img src="Pictures/Azure_Data_Factory/PL_Extract_Data_copy_source_inside_0.png" alt="image" width="550" height="auto">    
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Azure_Data_Factory/PL_Extract_Data_copy_source_inside_1.png" alt="image" width="480" height="auto">    
+     <img src="Pictures/Azure_Data_Factory/PL_Extract_Data_copy_source_inside_1.png" alt="image" width="480" height="auto">    
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Azure_Data_Factory/PL_Extract_Data_copy_source_inside_2.png" alt="image" width="500" height="auto">    
+     <img src="Pictures/Azure_Data_Factory/PL_Extract_Data_copy_source_inside_2.png" alt="image" width="500" height="auto">    
 
      **2- Creation of sink connection:**
     
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Azure_Data_Factory/PL_Extract_Data_copy_sink.png" alt="image" width="500" height="auto">    
+     <img src="Pictures/Azure_Data_Factory/PL_Extract_Data_copy_sink.png" alt="image" width="500" height="auto">    
      
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Azure_Data_Factory/PL_Extract_Data_copy_sink_inside_1.png" alt="image" width="700" height="auto">   
+     <img src="Pictures/Azure_Data_Factory/PL_Extract_Data_copy_sink_inside_1.png" alt="image" width="700" height="auto">   
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Azure_Data_Factory/PL_Extract_Data_copy_sink_inside_2.png" alt="image" width="500" height="auto">   
+     <img src="Pictures/Azure_Data_Factory/PL_Extract_Data_copy_sink_inside_2.png" alt="image" width="500" height="auto">   
 
   - **Creation of a parameter inside of the pipeline:**
     
@@ -74,25 +77,25 @@
        - **folder_name:** Target folder.  
        - **file_name:** Target file name and format for source and sink.
 
-         Then it is uploaded it into our Data Lake in the parameters folder. [Format of JSON](https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Codes/Dynamic_Pipeline.json)
+         Then it is uploaded it into our Data Lake in the parameters folder. [Format of JSON](Codes/Dynamic_Pipeline.json)
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Azure_Data_Factory/PL_Extract_Data_parameter.png" alt="image" width="480" height="auto">     
+     <img src="Pictures/Azure_Data_Factory/PL_Extract_Data_parameter.png" alt="image" width="480" height="auto">     
      
   - **Creation of forEach Activity and put inside the Dynamic Copy:** (Extract the values from the parameter which uses the json script)
     
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Azure_Data_Factory/PL_Extract_Data_forEach.png" alt="image" width="480" height="auto">
+     <img src="Pictures/Azure_Data_Factory/PL_Extract_Data_forEach.png" alt="image" width="480" height="auto">
 
   - **Creation of Validation Activity:** (Check if the title folder exist in 00-raw folder)
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Azure_Data_Factory/PL_Extract_Data_validation_activity.png" alt="image" width="250" height="auto">
+     <img src="Pictures/Azure_Data_Factory/PL_Extract_Data_validation_activity.png" alt="image" width="250" height="auto">
      
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Azure_Data_Factory/PL_Extract_Data_validation.png" alt="image" width="750" height="auto">
+     <img src="Pictures/Azure_Data_Factory/PL_Extract_Data_validation.png" alt="image" width="750" height="auto">
 
   - **PL_Extract_Data results:**
 
      **Bronze Folder:**
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/storage_bronze.png" alt="image" width="450" height="auto">
+     <img src="Pictures/storage_bronze.png" alt="image" width="450" height="auto">
 
 ## Azure Databricks <a name="azure-databricks"></a>
 
@@ -119,25 +122,25 @@ Although this project demonstrates both methodologies and allows for a compariso
 
   - **Creation of an access databricks:**
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Unity_Catalog/Access_databricks.png" alt="image" width="480" height="auto">
+     <img src="Pictures/Databricks/Unity_Catalog/Access_databricks.png" alt="image" width="480" height="auto">
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Unity_Catalog/Access_databricks_connector.png" alt="image" width="480" height="auto">
+     <img src="Pictures/Databricks/Unity_Catalog/Access_databricks_connector.png" alt="image" width="480" height="auto">
 
   - **Creation of a credential:**
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Unity_Catalog/Access_databricks_credential.png" alt="image" width="480" height="auto">
+     <img src="Pictures/Databricks/Unity_Catalog/Access_databricks_credential.png" alt="image" width="480" height="auto">
 
   - **Creation of external tables:**
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Unity_Catalog/Access_databricks_raw_external_table.png" alt="image" width="480" height="auto">
+     <img src="Pictures/Databricks/Unity_Catalog/Access_databricks_raw_external_table.png" alt="image" width="480" height="auto">
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Unity_Catalog/Access_databricks_bronze_external_table.png" alt="image" width="480" height="auto">
+     <img src="Pictures/Databricks/Unity_Catalog/Access_databricks_bronze_external_table.png" alt="image" width="480" height="auto">
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Unity_Catalog/Access_databricks_silver_external_table.png" alt="image" width="480" height="auto">
+     <img src="Pictures/Databricks/Unity_Catalog/Access_databricks_silver_external_table.png" alt="image" width="480" height="auto">
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Unity_Catalog/Access_databricks_gold_external_table.png" alt="image" width="480" height="auto">
+     <img src="Pictures/Databricks/Unity_Catalog/Access_databricks_gold_external_table.png" alt="image" width="480" height="auto">
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Unity_Catalog/Access_databricks_checkpoint_external_table.png" alt="image" width="480" height="auto">
+     <img src="Pictures/Databricks/Unity_Catalog/Access_databricks_checkpoint_external_table.png" alt="image" width="480" height="auto">
 
 ### Ingestion - Objective: <a name="ingestion-databricks"></a>
 <p align="justify">The <b>00-raw container</b> will be constantly loading new Netflix titles files. To achieve this, an <b>Incremental Data Loading using AutoLoader</b> will be implemented, creating a <b>checkpoint</b> to track which files have been loaded and which have not. The <b>checkpoint</b> is stored in a <b>dedicated container separate from the data layers</b> to ensure data consistency and avoid unintended deletions due to lifecycle policies. This setup guarantees reliable tracking of processed files without interfering with the raw, silver, or gold layers, <b>as recommended by</b> <a href="https://learn.microsoft.com/en-us/azure/databricks/ingestion/cloud-object-storage/auto-loader/production" target="_blank">Microsoft's best practices</a>.</p>
@@ -148,141 +151,141 @@ Although this project demonstrates both methodologies and allows for a compariso
 
   - **It tests how much time is needed to process a file**
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Workflows/databricks_workflow_01_test.png" alt="image" width="450" height="auto">
+     <img src="Pictures/Databricks/Workflows/databricks_workflow_01_test.png" alt="image" width="450" height="auto">
     
   - **Creation of a workflow**
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Workflows/databricks_workflow_01.png" alt="image" width="450" height="auto">
+     <img src="Pictures/Databricks/Workflows/databricks_workflow_01.png" alt="image" width="450" height="auto">
     
   - **Creation of a trigger**
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Workflows/databricks_workflow_01_schedule.png" alt="image" width="450" height="auto">
+     <img src="Pictures/Databricks/Workflows/databricks_workflow_01_schedule.png" alt="image" width="450" height="auto">
     
   - **Workflow Result:**
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Workflows/databricks_workflow_01_results.png" alt="image" width="600" height="auto">
+     <img src="Pictures/Databricks/Workflows/databricks_workflow_01_results.png" alt="image" width="600" height="auto">
 
 <p align="justify">The following notebook involves <b>reading and writing data</b> in a <b>data stream</b> using Apache Spark, specifically to work with <b>CSV files</b> stored in an <b>Azure Data Lake Storage (ADLS)</b>.</p>
 
-[01_Bronze_AutoLoader](https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Codes/Databricks/01_Bronze_AutoLoader.ipynb)
+[01_Bronze_AutoLoader](Codes/Databricks/01_Bronze_AutoLoader.ipynb)
 
   - **Storage result:**
 
      **Bronze Folder:**
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/storage_bronze_with_titles.png" alt="image" width="450" height="auto">
+     <img src="Pictures/storage_bronze_with_titles.png" alt="image" width="450" height="auto">
 
      **Checkpoint-state Folder:**
     
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/storage_checkpoint-state.png" alt="image" width="450" height="auto">
+     <img src="Pictures/storage_checkpoint-state.png" alt="image" width="450" height="auto">
 
 ### Transformations - Objective: <a name="transformations-databricks"></a>
 The **silver layer** has been implemented in 2 independent workflows: 
 
 **1-Workflow:** All files are loaded except for the title files, and the reference notebooks are as follows:
 
-[02_01_Silver_LookUp](https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Codes/Databricks/02_01_Silver_LookUp.ipynb)
+[02_01_Silver_LookUp](Codes/Databricks/02_01_Silver_LookUp.ipynb)
 
-[02_02_Silver_forEach](https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Codes/Databricks/02_02_Silver_forEach.ipynb)
+[02_02_Silver_forEach](Codes/Databricks/02_02_Silver_forEach.ipynb)
 
 #### Steps:
 
-  - **Creation of LookUp task by using** [02_01_Silver_LookUp](https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Codes/Databricks/02_01_Silver_LookUp.ipynb)
+  - **Creation of LookUp task by using** [02_01_Silver_LookUp](Codes/Databricks/02_01_Silver_LookUp.ipynb)
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Workflows/databricks_workflow_02_Silver_01_LookUp.png" alt="image" width="350" height="auto">
+     <img src="Pictures/Databricks/Workflows/databricks_workflow_02_Silver_01_LookUp.png" alt="image" width="350" height="auto">
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Workflows/databricks_workflow_02_Silver_01_LookUp_Settings.png" alt="image" width="700" height="auto">
+     <img src="Pictures/Databricks/Workflows/databricks_workflow_02_Silver_01_LookUp_Settings.png" alt="image" width="700" height="auto">
     
-  - **Creation of forEach task  by using** [02_02_Silver_forEach](https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Codes/Databricks/02_02_Silver_forEach.ipynb)
+  - **Creation of forEach task  by using** [02_02_Silver_forEach](Codes/Databricks/02_02_Silver_forEach.ipynb)
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Workflows/databricks_workflow_02_Silver_02_ForEach.png" alt="image" width="350" height="auto">
+     <img src="Pictures/Databricks/Workflows/databricks_workflow_02_Silver_02_ForEach.png" alt="image" width="350" height="auto">
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Workflows/databricks_workflow_02_Silver_02_ForEach_Settings_01.png" alt="image" width="700" height="auto">
+     <img src="Pictures/Databricks/Workflows/databricks_workflow_02_Silver_02_ForEach_Settings_01.png" alt="image" width="700" height="auto">
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Workflows/databricks_workflow_02_Silver_02_ForEach_Settings_02.png" alt="image" width="700" height="auto">
+     <img src="Pictures/Databricks/Workflows/databricks_workflow_02_Silver_02_ForEach_Settings_02.png" alt="image" width="700" height="auto">
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Workflows/databricks_workflow_02_Silver_02_ForEach_Loop.png" alt="image" width="700" height="auto">
+     <img src="Pictures/Databricks/Workflows/databricks_workflow_02_Silver_02_ForEach_Loop.png" alt="image" width="700" height="auto">
   
   - **Workflow Result:**
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Workflows/databricks_workflow_02_Silver_schema.png" alt="image" width="600" height="auto">
+     <img src="Pictures/Databricks/Workflows/databricks_workflow_02_Silver_schema.png" alt="image" width="600" height="auto">
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Workflows/databricks_workflow_02_Silver_results.png" alt="image" width="600" height="auto">
+     <img src="Pictures/Databricks/Workflows/databricks_workflow_02_Silver_results.png" alt="image" width="600" height="auto">
 
   - **Storage results (Silver Folder):**
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/storage_silver.png" alt="image" width="450" height="auto">
+     <img src="Pictures/storage_silver.png" alt="image" width="450" height="auto">
 
 **2-Workflow:** In this case, an independent workflow has been created for the title files due to their incremental loading, and the reference notebooks are as follows:
 
-[02_03_Silver_LookUp](https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Codes/Databricks/02_03_Silver_LookUp.ipynb)
+[02_03_Silver_LookUp](Codes/Databricks/02_03_Silver_LookUp.ipynb)
 
-[02_04_Silver_forEach](https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Codes/Databricks/02_04_Silver_forEach.ipynb)
+[02_04_Silver_forEach](Codes/Databricks/02_04_Silver_forEach.ipynb)
 
-[02_05_Silver_False_Notebook](https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Codes/Databricks/02_05_Silver_False_Notebook.ipynb)
+[02_05_Silver_False_Notebook](Codes/Databricks/02_05_Silver_False_Notebook.ipynb)
 
 #### Steps:
 
-  - **Creation of LookUp_Weekday task by using** [02_03_Silver_LookUp](https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Codes/Databricks/02_03_Silver_LookUp.ipynb)
+  - **Creation of LookUp_Weekday task by using** [02_03_Silver_LookUp](Codes/Databricks/02_03_Silver_LookUp.ipynb)
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Workflows/databricks_workflow_03_Lookup_Weekday.png" alt="image" width="350" height="auto">
+     <img src="Pictures/Databricks/Workflows/databricks_workflow_03_Lookup_Weekday.png" alt="image" width="350" height="auto">
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Workflows/databricks_workflow_03_Lookup_Weekday_settings.png" alt="image" width="700" height="auto">
+     <img src="Pictures/Databricks/Workflows/databricks_workflow_03_Lookup_Weekday_settings.png" alt="image" width="700" height="auto">
 
   - **Creation of ifCondition task:**
     
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Workflows/databricks_workflow_03_if_Week_Day.png" alt="image" width="350" height="auto">
+     <img src="Pictures/Databricks/Workflows/databricks_workflow_03_if_Week_Day.png" alt="image" width="350" height="auto">
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Workflows/databricks_workflow_03_if_Week_Day_settings.png" alt="image" width="700" height="auto">
+     <img src="Pictures/Databricks/Workflows/databricks_workflow_03_if_Week_Day_settings.png" alt="image" width="700" height="auto">
     
-  - **Creation of a Silver Master task  by using** [02_04_Silver_forEach](https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Codes/Databricks/02_04_Silver_forEach.ipynb)
+  - **Creation of a Silver Master task  by using** [02_04_Silver_forEach](Codes/Databricks/02_04_Silver_forEach.ipynb)
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Workflows/databricks_workflow_03_Silver_Master_Data.png" alt="image" width="350" height="auto">
+     <img src="Pictures/Databricks/Workflows/databricks_workflow_03_Silver_Master_Data.png" alt="image" width="350" height="auto">
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Workflows/databricks_workflow_03_Silver_Master_Data_settings.png" alt="image" width="700" height="auto">
+     <img src="Pictures/Databricks/Workflows/databricks_workflow_03_Silver_Master_Data_settings.png" alt="image" width="700" height="auto">
 
-   - **Creation of a FalseNotebook task  by using** [02_04_Silver_forEach](https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Codes/Databricks/02_04_Silver_forEach.ipynb)
+   - **Creation of a FalseNotebook task  by using** [02_04_Silver_forEach](Codes/Databricks/02_04_Silver_forEach.ipynb)
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Workflows/databricks_workflow_03_False_Notebook.png" alt="image" width="350" height="auto">
+     <img src="Pictures/Databricks/Workflows/databricks_workflow_03_False_Notebook.png" alt="image" width="350" height="auto">
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Workflows/databricks_workflow_03_False_Notebook_settings.png" alt="image" width="700" height="auto">
+     <img src="Pictures/Databricks/Workflows/databricks_workflow_03_False_Notebook_settings.png" alt="image" width="700" height="auto">
   
   - **Workflow Result:**
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Workflows/databricks_workflow_03_Silver_schema.png" alt="image" width="600" height="auto">
+     <img src="Pictures/Databricks/Workflows/databricks_workflow_03_Silver_schema.png" alt="image" width="600" height="auto">
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/Workflows/databricks_workflow_03_Silver_results.png" alt="image" width="600" height="auto">
+     <img src="Pictures/Databricks/Workflows/databricks_workflow_03_Silver_results.png" alt="image" width="600" height="auto">
 
   - **Storage results (Silver Folder):**
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/storage_silver_with_titles.png" alt="image" width="450" height="auto">
+     <img src="Pictures/storage_silver_with_titles.png" alt="image" width="450" height="auto">
 
 ### Delta Live tables - Objective: <a name="dlt-databricks"></a>
 Delta Live Tables (DLT) is a **declarative framework** in Databricks that simplifies the development, execution, and monitoring of **ETL pipelines**. Unlike traditional approaches, DLT **automates pipeline orchestration**, manages dependencies, and ensures **data quality and reliability**.
 
 #### Steps:
 
-  - **Create a DLT_notebook:** [03_Gold_DLT](https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Codes/Databricks/03_Gold_DLT.ipynb)
+  - **Create a DLT_notebook:** [03_Gold_DLT](Codes/Databricks/03_Gold_DLT.ipynb)
 
   - **Create a DLTPipeline:** 
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/DeltaLiveTables/databricks_deltalivetables_pipeline_1.png" alt="image" width="700" height="auto">
+     <img src="Pictures/Databricks/DeltaLiveTables/databricks_deltalivetables_pipeline_1.png" alt="image" width="700" height="auto">
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/DeltaLiveTables/databricks_deltalivetables_pipeline_2.png" alt="image" width="700" height="auto">
+     <img src="Pictures/Databricks/DeltaLiveTables/databricks_deltalivetables_pipeline_2.png" alt="image" width="700" height="auto">
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/DeltaLiveTables/databricks_deltalivetables_pipeline_3.png" alt="image" width="700" height="auto">
+     <img src="Pictures/Databricks/DeltaLiveTables/databricks_deltalivetables_pipeline_3.png" alt="image" width="700" height="auto">
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/DeltaLiveTables/databricks_deltalivetables_pipeline_4.png" alt="image" width="700" height="auto">
+     <img src="Pictures/Databricks/DeltaLiveTables/databricks_deltalivetables_pipeline_4.png" alt="image" width="700" height="auto">
 
   - **DLT Pipeline Result:**
     
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/DeltaLiveTables/databricks_deltalivetables_results_1.png" alt="image" width="200" height="auto">
+     <img src="Pictures/Databricks/DeltaLiveTables/databricks_deltalivetables_results_1.png" alt="image" width="200" height="auto">
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/DeltaLiveTables/databricks_deltalivetables_results_2.png" alt="image" width="200" height="auto">
+     <img src="Pictures/Databricks/DeltaLiveTables/databricks_deltalivetables_results_2.png" alt="image" width="200" height="auto">
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/DeltaLiveTables/databricks_deltalivetables_results_3.png" alt="image" width="700" height="auto">
+     <img src="Pictures/Databricks/DeltaLiveTables/databricks_deltalivetables_results_3.png" alt="image" width="700" height="auto">
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/DeltaLiveTables/databricks_deltalivetables_results_4.png" alt="image" width="700" height="auto">
+     <img src="Pictures/Databricks/DeltaLiveTables/databricks_deltalivetables_results_4.png" alt="image" width="700" height="auto">
 
 ## Power Bi and Azure Synapse <a name="power-bi"></a>
 ### Objective: <a name="objective-powerbi"></a>
@@ -290,10 +293,10 @@ Finally, after all processing steps, the Gold layer data is exported to **Power 
 
 #### Steps:
 
-  - **Create a Power BI connection:** [Power_BI](https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Codes/databricks-NetflixCluster.pbids)
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/databricks_power_bi.png" alt="image" width="700" height="auto">
+  - **Create a Power BI connection:** [Power_BI](Codes/databricks-NetflixCluster.pbids)
+     <img src="Pictures/Databricks/databricks_power_bi.png" alt="image" width="700" height="auto">
      
-     <img src="https://github.com/davidgonzalez95/Azure_Project_03_End-to-End-Data-Engineering_NetflixDatastreaming/blob/main/Pictures/Databricks/databricks_power_bi_settings.png" alt="image" width="700" height="auto">
+     <img src="Pictures/Databricks/databricks_power_bi_settings.png" alt="image" width="700" height="auto">
 
 
 

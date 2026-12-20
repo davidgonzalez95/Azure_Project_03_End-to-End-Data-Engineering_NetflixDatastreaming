@@ -1,0 +1,26 @@
+{
+    "name": "ds_validation",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "datalake_con",
+            "type": "LinkedServiceReference"
+        },
+        "parameters": {},
+        "annotations": [],
+        "type": "DelimitedText",
+        "typeProperties": {
+            "location": {
+                "type": "AzureBlobFSLocation",
+                "fileSystem": "00-raw",
+                "folderPath": "netflix_titles",
+                "fileName": "netflix_titles.csv"
+            },
+            "columnDelimiter": ",",
+            "escapeChar": "\\",
+            "firstRowAsHeader": true,
+            "quoteChar": "\""
+        },
+        "schema": []
+    },
+    "type": "Microsoft.DataFactory/factories/datasets"
+}

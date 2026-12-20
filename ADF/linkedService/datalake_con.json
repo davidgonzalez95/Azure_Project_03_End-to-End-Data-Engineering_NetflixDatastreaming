@@ -1,0 +1,11 @@
+{
+    "name": "datalake_con",
+    "properties": {
+        "annotations": [],
+        "type": "AzureBlobFS",
+        "typeProperties": {
+            "url": "https://<storage-account>.dfs.core.windows.net/"
+        }
+    },
+    "type": "Microsoft.DataFactory/factories/linkedservices"
+}
