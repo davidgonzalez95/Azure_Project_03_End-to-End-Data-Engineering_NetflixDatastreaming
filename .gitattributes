@@ -1,0 +1,3 @@
+# Language statistics shown by GitHub
+*.py linguist-language=Python
+Data/** linguist-vendored
