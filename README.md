@@ -99,6 +99,9 @@
 
 ## Azure Databricks <a name="azure-databricks"></a>
 
+> **Code format:** the Databricks notebooks are stored in Databricks source format (`.py`). Open them from a Databricks Git folder and they load as notebooks; on GitHub they read as plain Python.
+
+
 ### Architecture: <a name="architecture-databricks"></a>
 
 In this project, we have implemented a **Medallion Architecture (Bronze → Silver → Gold)** using **two different methodologies** to process the data:
@@ -167,7 +170,7 @@ Although this project demonstrates both methodologies and allows for a compariso
 
 <p align="justify">The following notebook involves <b>reading and writing data</b> in a <b>data stream</b> using Apache Spark, specifically to work with <b>CSV files</b> stored in an <b>Azure Data Lake Storage (ADLS)</b>.</p>
 
-[01_Bronze_AutoLoader](Codes/Databricks/01_Bronze_AutoLoader.ipynb)
+[01_Bronze_AutoLoader](Codes/Databricks/01_Bronze_AutoLoader.py)
 
   - **Storage result:**
 
@@ -184,19 +187,19 @@ The **silver layer** has been implemented in 2 independent workflows:
 
 **1-Workflow:** All files are loaded except for the title files, and the reference notebooks are as follows:
 
-[02_01_Silver_LookUp](Codes/Databricks/02_01_Silver_LookUp.ipynb)
+[02_01_Silver_LookUp](Codes/Databricks/02_01_Silver_LookUp.py)
 
-[02_02_Silver_forEach](Codes/Databricks/02_02_Silver_forEach.ipynb)
+[02_02_Silver_forEach](Codes/Databricks/02_02_Silver_forEach.py)
 
 #### Steps:
 
-  - **Creation of LookUp task by using** [02_01_Silver_LookUp](Codes/Databricks/02_01_Silver_LookUp.ipynb)
+  - **Creation of LookUp task by using** [02_01_Silver_LookUp](Codes/Databricks/02_01_Silver_LookUp.py)
 
      <img src="Pictures/Databricks/Workflows/databricks_workflow_02_Silver_01_LookUp.png" alt="image" width="350" height="auto">
 
      <img src="Pictures/Databricks/Workflows/databricks_workflow_02_Silver_01_LookUp_Settings.png" alt="image" width="700" height="auto">
     
-  - **Creation of forEach task  by using** [02_02_Silver_forEach](Codes/Databricks/02_02_Silver_forEach.ipynb)
+  - **Creation of forEach task  by using** [02_02_Silver_forEach](Codes/Databricks/02_02_Silver_forEach.py)
 
      <img src="Pictures/Databricks/Workflows/databricks_workflow_02_Silver_02_ForEach.png" alt="image" width="350" height="auto">
 
@@ -218,15 +221,15 @@ The **silver layer** has been implemented in 2 independent workflows:
 
 **2-Workflow:** In this case, an independent workflow has been created for the title files due to their incremental loading, and the reference notebooks are as follows:
 
-[02_03_Silver_LookUp](Codes/Databricks/02_03_Silver_LookUp.ipynb)
+[02_03_Silver_LookUp](Codes/Databricks/02_03_Silver_LookUp.py)
 
-[02_04_Silver_forEach](Codes/Databricks/02_04_Silver_forEach.ipynb)
+[02_04_Silver_forEach](Codes/Databricks/02_04_Silver_forEach.py)
 
-[02_05_Silver_False_Notebook](Codes/Databricks/02_05_Silver_False_Notebook.ipynb)
+[02_05_Silver_False_Notebook](Codes/Databricks/02_05_Silver_False_Notebook.py)
 
 #### Steps:
 
-  - **Creation of LookUp_Weekday task by using** [02_03_Silver_LookUp](Codes/Databricks/02_03_Silver_LookUp.ipynb)
+  - **Creation of LookUp_Weekday task by using** [02_03_Silver_LookUp](Codes/Databricks/02_03_Silver_LookUp.py)
 
      <img src="Pictures/Databricks/Workflows/databricks_workflow_03_Lookup_Weekday.png" alt="image" width="350" height="auto">
 
@@ -238,13 +241,13 @@ The **silver layer** has been implemented in 2 independent workflows:
 
      <img src="Pictures/Databricks/Workflows/databricks_workflow_03_if_Week_Day_settings.png" alt="image" width="700" height="auto">
     
-  - **Creation of a Silver Master task  by using** [02_04_Silver_forEach](Codes/Databricks/02_04_Silver_forEach.ipynb)
+  - **Creation of a Silver Master task  by using** [02_04_Silver_forEach](Codes/Databricks/02_04_Silver_forEach.py)
 
      <img src="Pictures/Databricks/Workflows/databricks_workflow_03_Silver_Master_Data.png" alt="image" width="350" height="auto">
 
      <img src="Pictures/Databricks/Workflows/databricks_workflow_03_Silver_Master_Data_settings.png" alt="image" width="700" height="auto">
 
-   - **Creation of a FalseNotebook task  by using** [02_04_Silver_forEach](Codes/Databricks/02_04_Silver_forEach.ipynb)
+   - **Creation of a FalseNotebook task  by using** [02_04_Silver_forEach](Codes/Databricks/02_04_Silver_forEach.py)
 
      <img src="Pictures/Databricks/Workflows/databricks_workflow_03_False_Notebook.png" alt="image" width="350" height="auto">
 
@@ -265,7 +268,7 @@ Delta Live Tables (DLT) is a **declarative framework** in Databricks that simpli
 
 #### Steps:
 
-  - **Create a DLT_notebook:** [03_Gold_DLT](Codes/Databricks/03_Gold_DLT.ipynb)
+  - **Create a DLT_notebook:** [03_Gold_DLT](Codes/Databricks/03_Gold_DLT.py)
 
   - **Create a DLTPipeline:** 
 
